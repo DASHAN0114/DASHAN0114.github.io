@@ -54,6 +54,66 @@
     .hero{padding:56px 0 44px}
     nav a{margin-left:12px}
   }
+  /* --- 2026-12-03 升级：图标 / 壶型库 / 互动 --- */
+  nav a{display:inline-flex;align-items:center;gap:5px}
+  nav a svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  nav a.active{color:var(--ink);font-weight:700}
+  h2 .ic{display:inline-block;vertical-align:-4px;margin-right:10px}
+  h2 .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .lib-tools{margin:22px 0 6px}
+  .lib-search{width:100%;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:2px;outline:none}
+  .lib-search:focus{border-color:var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink2);
+    background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer}
+  .chip:hover{border-color:var(--gold);color:var(--ink)}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .lib-count{font-size:13px;color:var(--ink2);margin-top:10px;letter-spacing:.1em}
+  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin-top:14px}
+  .pot{background:var(--card);border:1px solid var(--line);padding:16px 16px 12px;cursor:pointer;transition:border-color .15s}
+  .pot:hover{border-color:var(--gold)}
+  .pot .nm{font-size:19px;letter-spacing:.12em;font-weight:700}
+  .pot .cat{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--line);
+    padding:0 8px;border-radius:999px;margin-left:8px;letter-spacing:.08em;vertical-align:2px}
+  .pot .onsale{display:inline-block;font-size:12px;color:#fff;background:#a33b2e;border-radius:2px;
+    padding:0 7px;margin-left:6px;letter-spacing:.08em;vertical-align:2px}
+  .pot .one{font-size:14px;color:var(--ink2);line-height:1.75;margin-top:6px}
+  .pot .more{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .pot.open .more{display:block}
+  .pot .more p{font-size:14px;color:var(--ink2);line-height:1.85;margin-bottom:6px}
+  .pot .more b{color:var(--ink);letter-spacing:.06em}
+  .pot .tgl{font-size:13px;color:var(--gold);margin-top:8px;letter-spacing:.15em}
+  .pot.flash{border-color:#a33b2e;box-shadow:0 0 0 2px rgba(163,59,46,.25)}
+  .quiz{background:var(--card);border:1px solid var(--line);padding:22px 20px;margin-top:26px}
+  .quiz h3{font-size:19px;letter-spacing:.15em;margin-bottom:4px}
+  .quiz .q{margin-top:16px}
+  .quiz .q p{font-size:15px;margin-bottom:8px}
+  .quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .quiz .opt{font:inherit;font-size:14px;color:var(--ink2);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;padding:5px 15px;cursor:pointer}
+  .quiz .opt.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .quiz .res{display:none;margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;font-size:15px}
+  .quiz .res b{font-size:18px;letter-spacing:.1em}
+  .quiz .go{font:inherit;font-size:14px;margin-left:10px;color:var(--gold);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .tab{font:inherit;font-size:15px;letter-spacing:.1em;color:var(--ink2);background:transparent;
+    border:1px solid var(--line);border-radius:2px;padding:6px 18px;cursor:pointer}
+  .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .claypane{display:none;padding:14px 2px 2px;font-size:16px}
+  .claypane.on{display:block}
+  .claypane b{letter-spacing:.08em}
+  details.faq{border-bottom:1px dashed var(--line);padding:12px 0}
+  details.faq summary{cursor:pointer;font-size:16px;letter-spacing:.05em;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"＋";color:var(--gold);margin-right:8px}
+  details.faq[open ] summary::before{content:"－"}
+  details.faq p{font-size:15px;color:var(--ink2);line-height:1.85;margin-top:8px}
+  #toTop{position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:50%;
+    background:var(--ink);color:var(--paper);border:none;cursor:pointer;display:none;
+    align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,36,22,.3);z-index:50}
+  #toTop svg{width:20px;height:20px;stroke:var(--paper);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -61,7 +121,7 @@
   <div class="wrap">
     <div class="brand">凤栖紫砂</div>
     <nav>
-      <a href="#news">资讯</a><a href="#about">关于</a><a href="#pots">壶型</a><a href="#clay">泥料</a><a href="#shop">店铺入口</a>
+      <a href="#news"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="13" height="14"/><path d="M17 9h3v10h-3M7 9h7M7 13h7"/></svg>资讯</a><a href="#about"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 12h6M12 9v6"/></svg>关于</a><a href="#pots"><svg viewBox="0 0 24 24"><path d="M4 10h13v3a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-3z"/><path d="M17 11l3-1.5M4 11L2 9.5M9 6.5h3M10.5 4.5v2"/></svg>壶型库</a><a href="#clay"><svg viewBox="0 0 24 24"><path d="M3 19l5-8 4 5 3-4 6 7H3z"/></svg>泥料</a><a href="#faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c.5-1.3 3.5-1.2 3.5.5 0 1.5-2 1.5-2 3"/><circle cx="11" cy="17" r=".5"/></svg>问答</a><a href="#shop"><svg viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10h16v9H4z"/><path d="M9.5 19v-5h5v5"/></svg>店铺入口</a>
     </nav>
   </div>
 </header>
@@ -78,7 +138,7 @@
 
 <section id="news">
   <div class="wrap">
-    <h2>行业资讯<span class="en">INDUSTRY NEWS</span></h2>
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="13" height="14"/><path d="M17 9h3v10h-3M7 9h7M7 13h7"/></svg></span>行业资讯<span class="en">INDUSTRY NEWS</span></h2>
     <p class="lead">紫砂行业动态，每天更新 · 最近更新：2026年12月3日</p>
     <!--NEWS_START-->
     <article class="news-item">
@@ -117,7 +177,7 @@
 
 <section id="about">
   <div class="wrap">
-    <h2>关于<span class="en">ABOUT</span></h2>
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 12h6M12 9v6"/></svg></span>关于<span class="en">ABOUT</span></h2>
     <p class="lead">凤栖紫砂是宜兴丁蜀的紫砂壶与茶器品牌。</p>
     <p>主理人蒋铭博（又名蒋运山），丁蜀镇人，2014 年从卖紫砂水缸入行，做过电商，也开过七年馄饨店，最后还是回到紫砂。他是石瓢壶作者，作品落款「蒋铭博」。</p>
     <p style="margin-top:12px">凤栖紫砂没有自有工坊，也不标榜个人制壶：壶由丁蜀本地资深工手合作出品，蒋铭博负责选料把关、成品品控和紫砂文化科普。卖点不在头衔，在每一把壶上手之前，先过他这一关。</p>
@@ -131,8 +191,8 @@
 
 <section id="pots">
   <div class="wrap">
-    <h2>壶型<span class="en">TEAPOTS</span></h2>
-    <p class="lead">在售壶型以店铺实时上架为准，这里先列两把有代表性的。</p>
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h13v3a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-3z"/><path d="M17 11l3-1.5M4 11L2 9.5M9 6.5h3M10.5 4.5v2"/></svg></span>壶型<span class="en">TEAPOTS</span></h2>
+    <p class="lead">先列凤栖在售的两把，再往下是紫砂经典壶型库，点开任意一张卡片看辨识要点和适配茶类。</p>
     <div class="cards">
       <div class="card">
         <h3>石瓢壶</h3>
@@ -144,29 +204,104 @@
         <p class="price">¥69.9　限量 100 把</p>
       </div>
       <div class="card">
-        <h3>更多壶型</h3>
-        <p>西施、文旦、仿古等壶型不定期上架，淘宝、抖音小店、微信小店搜索「凤栖紫砂」查看。</p>
+        <h3>到店里看实物</h3>
+        <p>壶型库是科普，在售以店铺实时上架为准。淘宝、抖音小店、微信小店搜索「凤栖紫砂」。</p>
       </div>
+    </div>
+
+    <div class="lib-tools">
+      <input class="lib-search" id="libSearch" type="search" placeholder="搜壶型：比如 石瓢、竹节、德钟…">
+      <div class="chips" id="libChips">
+        <button class="chip on" data-cat="all">全部</button>
+        <button class="chip" data-cat="round">光器 · 圆器</button>
+        <button class="chip" data-cat="square">光器 · 方器</button>
+        <button class="chip" data-cat="flower">花器</button>
+        <button class="chip" data-cat="ribbed">筋纹器</button>
+      </div>
+      <div class="lib-count" id="libCount"></div>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+
+    <div class="quiz" id="quiz">
+      <h3>三题选壶</h3>
+      <p style="font-size:14px;color:var(--ink2)">不知道从哪把开始？答三道题，给你一个起点参考。</p>
+      <div class="q" data-q="0">
+        <p>1 · 平时几个人喝茶？</p>
+        <div class="opts">
+          <button class="opt" data-v="solo">多半自己喝</button>
+          <button class="opt" data-v="few">两三个人</button>
+          <button class="opt" data-v="group">常和朋友一起</button>
+        </div>
+      </div>
+      <div class="q" data-q="1">
+        <p>2 · 常喝什么茶？</p>
+        <div class="opts">
+          <button class="opt" data-v="light">绿茶、白茶、清香乌龙</button>
+          <button class="opt" data-v="heavy">普洱、红茶、岩茶</button>
+          <button class="opt" data-v="any">都喝，看心情</button>
+        </div>
+      </div>
+      <div class="q" data-q="2">
+        <p>3 · 喜欢什么风格？</p>
+        <div class="opts">
+          <button class="opt" data-v="clean">线条利落</button>
+          <button class="opt" data-v="round">圆润讨喜</button>
+          <button class="opt" data-v="rustic">古朴厚重</button>
+        </div>
+      </div>
+      <div class="res" id="quizRes"></div>
     </div>
   </div>
 </section>
 
+
 <section id="clay">
   <div class="wrap">
-    <h2>泥料说实话<span class="en">CLAY, HONESTLY</span></h2>
-    <p class="lead">买壶先懂一点泥料，少交学费。</p>
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 19l5-8 4 5 3-4 6 7H3z"/><circle cx="17.5" cy="5.5" r="1.6"/></svg></span>泥料说实话<span class="en">CLAY, HONESTLY</span></h2>
+    <p class="lead">买壶先懂一点泥料，少交学费。点下面的泥料名切换着看。</p>
+    <div class="tabs" id="clayTabs">
+      <button class="tab on" data-pane="0">紫泥</button>
+      <button class="tab" data-pane="1">段泥</button>
+      <button class="tab" data-pane="2">降坡泥</button>
+      <button class="tab" data-pane="3">朱泥</button>
+    </div>
+    <div class="claypane on"><b>紫泥</b>　丁蜀最常见的本山泥，色泽沉稳，透气性和顺，耐泡，适合普洱、红茶、岩茶。产量相对大，价格也最实在，是入门绕不开的一种泥。</div>
+    <div class="claypane"><b>段泥</b>　紫泥与绿泥天然共生的一类，烧成后色泽偏浅、呈米黄或浅褐，透气性好，养出来温润。适合绿茶、白茶和清香型乌龙，深色茶汤容易在浅色壶身上留印，用前想清楚。</div>
+    <div class="claypane"><b>降坡泥</b>　产于黄龙山与青龙山交界的降坡一带，色泽层次丰富，红中带黄、黄中透润。因为名气大，市场上仿冒也多，买的时候多看质感，别只听地名。</div>
+    <div class="claypane"><b>朱泥</b>　红泥的一种，烧成后红艳油润，密度高、传热快，适合高香乌龙、铁观音，小容量更出香。缺点是娇气，骤冷骤热容易惊裂，冬天用之前先温壶。</div>
     <ul class="points">
-      <li><b>紫泥</b>　丁蜀最常见的本山泥，沉稳耐泡，适合普洱、红茶。</li>
-      <li><b>段泥</b>　色泽浅，透气性好，养出来润，适合清香型茶。</li>
-      <li><b>降坡泥</b>　黄龙山降坡一带所产，色泽层次丰富，市场上仿冒也多。</li>
       <li><b>一句提醒</b>　「封矿绝版」「四号井老料」这类话先别急着信：真稀缺的料从来不便宜，便宜的「稀缺料」多半是话术。先看质感和做工，再上手泡一泡。</li>
     </ul>
+
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9c.6-1.2 3.4-1.4 3.4.4 0 1.2-1.8 1.3-1.8 2.6"/><circle cx="10.6" cy="16.4" r=".4"/></svg></span>选壶常见问题<span class="en">FAQ</span></h2>
+    <p class="lead">点问题展开，都是买壶时被问得最多的。</p>
+    <details class="faq">
+      <summary>容量怎么选？</summary>
+      <p>先看人数。一个人喝，150–200cc 够用；两三个人，200–300cc 顺手；人多或者喝老茶、普洱，往 300cc 以上选。容量宁小勿大：茶汤泡浓了能兑水，壶太大、茶叶放少了没味道。</p>
+    </details>
+    <details class="faq">
+      <summary>新壶到手要开壶吗？</summary>
+      <p>不用搞复杂仪式。清水洗净，整壶用清水煮一遍，再用你打算泡的那类茶煮或淋一遍，去掉土腥味和窑火气就行。别用洗洁精，紫砂吸味，洗洁精的味道会留很久。</p>
+    </details>
+    <details class="faq">
+      <summary>一把壶能不能泡好几种茶？</summary>
+      <p>建议一壶侍一茶。紫砂会吸收茶味，绿茶和普洱混着泡，两种茶都串味。预算有限就先按你喝得最多的那类茶选壶，别的茶用盖碗对付，盖碗不吃味。</p>
+    </details>
+    <details class="faq">
+      <summary>全手工、半手工、机车，哪个更好？</summary>
+      <p>这三个词说的只是成型方式：拍泥片打身筒、模具定型后手工修整、机器滚压成型，本身不直接等于壶的好坏。判断一把壶，先看盖合严不严（按住一头看另一头翘不翘）、嘴尖盖钮把外缘三点一线、出水顺不顺、收水利不利索。</p>
+    </details>
   </div>
 </section>
 
 <section id="shop" class="shop">
   <div class="wrap">
-    <h2>店铺入口<span class="en">FIND US</span></h2>
+    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10h16v9H4z"/><path d="M9.5 19v-5h5v5"/></svg></span>店铺入口<span class="en">FIND US</span></h2>
     <p><span class="k">淘宝</span>搜索店铺「凤栖紫砂」</p>
     <p><span class="k">抖音</span>品牌号「凤栖紫砂」／个人号「蒋哥在丁蜀」（抖音号 fqzs0100）</p>
     <p><span class="k">微信</span>小店「凤栖紫砂」／公众号「凤栖紫砂文化」</p>
@@ -180,5 +315,143 @@
     江苏 · 宜兴 · 丁蜀镇
   </div>
 </footer>
+<button id="toTop" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+var POTS=[
+{n:"石瓢",c:"round",one:"金字塔式身筒，骨力撑得住场面。",intro:"最早叫石铫，顾景舟引「弱水三千，仅饮一瓢」改称石瓢。上小下大、重心下沉，是曼生十八式里的经典。",point:"壶身近梯形、直流有力、三只钉足鼎立，线条以直带曲。",tea:"普洱、红茶、岩茶",size:"200–350cc",sale:1},
+{n:"仿古",c:"round",one:"仿鼓形而来，圆润里带着古意。",intro:"相传清代邵大亨初创，原意是壶体仿鼓，后人沿用成型。扁钮、圆盖、身腹饱满，骨肉匀停。",point:"身扁腹鼓、盖面平滑微穹、圈把匀势，整体一气呵成。",tea:"通用，乌龙、普洱都稳",size:"200–300cc"},
+{n:"掇只",c:"round",one:"大小半球层层掇叠，邵大亨的看家型。",intro:"「掇」是连缀堆叠。掇只把球形和半球形一层层摞起来，肩线转折最见功夫，是大亨的代表作式。",point:"壶身由多个球面叠成，盖、钮、腹层次分明，肩部线条利落。",tea:"乌龙、普洱",size:"250–400cc"},
+{n:"掇球",c:"round",one:"三个球摞起来的几何圆壶。",intro:"钮、盖、身由小到大三个球体顺序排布，小球掇在大球上，是几何型传统圆壶的代表款。",point:"通体皆是球面，盖球与腹球比例分明，无一条多余线。",tea:"通用",size:"200–350cc"},
+{n:"西施",c:"round",one:"短流、倒把，圆润娇秀。",intro:"原名西施乳，因形似而得名，后改称倒把西施。截盖、短流、倒耳把，是圆器里最秀气的一路。",point:"壶底近底处内收、一捺底，流短而略粗，把呈倒耳形。",tea:"绿茶、清香型乌龙",size:"150–250cc"},
+{n:"文旦",c:"round",one:"比西施古拙，形似文旦柚。",intro:"创于明末清初，比西施、贵妃更早，重古拙不重娇秀。名字一半来自形似文旦柚，一半来自文人气。",point:"身形饱满浑圆，盖与身过渡柔和，气质沉稳不张扬。",tea:"绿茶、白茶、清香乌龙",size:"180–280cc"},
+{n:"德钟",c:"round",one:"钟形端庄，光素无华。",intro:"以邵大亨所制最为人称道，器形取钟，比例严谨，一洗繁缛，靠形体本身说话。",point:"身似钟、直流、把圆匀，通体不施装饰，看线面功夫。",tea:"通用，红茶、普洱",size:"150–250cc"},
+{n:"井栏",c:"round",one:"形取井边护栏，直筒平盖。",intro:"曼生设计，造型源于古井的井栏。直身、平盖、桥形钮，文人气很重的一把壶。",point:"壶身近圆柱、肩线平直、盖平，刻绘多留白配诗文。",tea:"普洱、黑茶",size:"200–300cc"},
+{n:"汉瓦",c:"round",one:"圆筒侈口，取汉代瓦当之意。",intro:"圆器中的一型，历代多有仿制。圆筒形壶体，上侈下敛，盖平略弧，桥式钮是它的记号。",point:"筒身、短流较直、桥钮，子口捻转即紧。",tea:"普洱、老白茶",size:"200–300cc"},
+{n:"水平",c:"round",one:"放进水里浮而不倾，功夫茶标配。",intro:"因壶身平衡、浮于水面保持水平得名，是潮汕功夫茶的经典小壶，出汤快、断水利落。",point:"小容量，流、把与身筒配重讲究，盖面有小气孔。",tea:"高香乌龙、单丛",size:"80–150cc"},
+{n:"潘壶",c:"round",one:"清代潘仕成订制的固定形制。",intro:"番禺潘仕成在宜兴订制自用并馈赠亲友，款只落盖沿。按高矮分矮潘、中潘、高潘三式。",point:"腹作扁柿或梨形，印款在盖沿上，是辨认潘壶的要点。",tea:"乌龙、红茶",size:"150–250cc"},
+{n:"龙蛋",c:"round",one:"通体如卵，圆得没有一处棱角。",intro:"形似传说中的龙蛋，无棱无角、浑然一体。因为圆润讨喜，常被做成入门款。",point:"蛋形身、短弯流、小圆钮，线条全是弧面。",tea:"绿茶、清香型乌龙",size:"150–250cc",sale:1},
+{n:"容天",c:"round",one:"大肚能容，吕尧臣首创。",intro:"取材大肚罗汉，寓「肚大能容天下事」。微矮颈、高起的半球盖，拙朴里带童趣，出水很好。",point:"腹大而饱满，盖呈半球状高高隆起，视觉稳重大度。",tea:"普洱、岩茶",size:"250–400cc"},
+{n:"美人肩",c:"round",one:"肩线柔垂，如美人之肩。",intro:"以圆润为魂，肩部线条柔和下滑，盖与身仿佛融为一体，带一点宫廷的雍容。",point:"无硬折线，肩、腹一气圆转，盖沿与壶口贴合紧密。",tea:"红茶、清香乌龙",size:"200–300cc"},
+{n:"笑樱",c:"round",one:"张力十足，典出「婴宁一笑」。",intro:"造型取意《聊斋》里婴宁一笑千愁解。看着平淡，胜在轮廓、比例、尺度都恰到好处。",point:"身形饱满微扁，盖面与小钮的弧度像微微上扬的嘴角。",tea:"通用",size:"200–300cc"},
+{n:"思亭",c:"round",one:"梨形身、细弯流，清秀一路。",intro:"传统梨形壶式，壶身如梨，流细而弯，把圈圆润，是清秀文人气的小壶。",point:"身高腹圆、流细长微弯、盖面微穹，整体上收下放。",tea:"绿茶、黄茶",size:"150–250cc"},
+{n:"传炉",c:"square",one:"方形炉式，圆角方身带四足。",intro:"方器经典，形仿古代煎茶风炉，曼生与瞿应绍合作的款式最为人知。方中带圆，不见生硬。",point:"方身圆角、平盖、四足，流把方圆过渡要干净。",tea:"普洱、黑茶",size:"250–400cc"},
+{n:"汉铎",c:"square",one:"仿汉代大铃，方圆之间的老型。",intro:"铎是古代大铃。汉铎壶身形方圆兼有，梅调鼎为之作铭的一把最有研究价值。",point:"身似铎形、上方下圆，线条刚劲，铭刻多在肩腹。",tea:"普洱、红茶",size:"200–300cc"},
+{n:"僧帽",c:"square",one:"壶口一圈帽檐，是它的记号。",intro:"因壶口形似僧人帽子的帽檐得名，方中带圆，造型在紫砂里辨识度很高。",point:"口沿外翻成帽檐状，身形多为方圆结合，流把呼应帽檐的折线。",tea:"乌龙、普洱",size:"200–300cc"},
+{n:"竹节",c:"flower",one:"流、把、钮全做成竹节。",intro:"花器的入门经典：以竹为题，壶身或素或饰竹节纹，节节高升的寓意也讨喜。",point:"流把皆是竹节造型，身筒常带竹叶贴塑或刻绘。",tea:"乌龙、白茶",size:"200–350cc"},
+{n:"梅桩",c:"flower",one:"一截老梅桩，枝干就是流和把。",intro:"仿梅树桩身，枝干盘曲作流、把，枝头贴塑梅花。做得好不好，全看桩身的老辣程度。",point:"身筒凹凸如树皮，流把是枝干形态，花朵疏密有致才不俗。",tea:"普洱、老白茶",size:"200–350cc"},
+{n:"南瓜",c:"flower",one:"瓜棱分明，瓜蒂作钮。",intro:"仿南瓜造型，壶身分瓣如瓜棱，藤蔓作流把。花器里最接地气的一款，丰收寓意好。",point:"通体瓜棱均匀，钮是瓜蒂，流把带藤蔓卷曲。",tea:"红茶、普洱",size:"200–300cc"},
+{n:"鱼化龙",c:"flower",one:"把是龙、流是鱼，邵大亨名作。",intro:"壶身饰云水纹，流作鱼形、把作龙形，盖钮如浪花，取鱼化龙的典故，是花器里的高难度件。",point:"龙把昂首、鱼流探水，贴塑繁复，赝品和粗制最多，看细节。",tea:"普洱、岩茶（把玩收藏居多）",size:"300–500cc"},
+{n:"菊瓣",c:"ribbed",one:"通体菊瓣，瓣瓣自钮贯底。",intro:"筋纹器的代表，花瓣从壶钮经盖、身一直贯通到底，瓣纹对位分毫不差最见功力。",point:"瓣数均匀、凹凸分明，盖瓣与身瓣必须严丝合缝对上。",tea:"乌龙、绿茶",size:"200–300cc"},
+{n:"菱花",c:"ribbed",one:"菱形花瓣对称分列，清秀规整。",intro:"以菱花为纹，筋纹呈菱形花瓣状对称排布，比菊瓣更秀气，线条偏柔。",point:"菱瓣对称、转折柔和，口盖处的瓣形对位是关键。",tea:"清香乌龙、绿茶",size:"200–300cc"},
+{n:"葵花",c:"ribbed",one:"葵瓣向阳，钮似葵心。",intro:"仿葵花花瓣作筋纹，瓣形宽阔舒展，壶钮如葵花籽心，明快大气。",point:"瓣宽而匀，钮与盖面花瓣呼应，整体向外舒展。",tea:"通用",size:"200–300cc"}
+];
+var CATN={round:"光器·圆器",square:"光器·方器",flower:"花器",ribbed:"筋纹器"};
+var grid=document.getElementById("libGrid"),countEl=document.getElementById("libCount");
+var curCat="all",curKey="";
+function render(){
+  var html="",n=0;
+  POTS.forEach(function(p,i){
+    if(curCat!=="all"&&p.c!==curCat)return;
+    if(curKey&&p.n.indexOf(curKey)<0&&(p.intro||"").indexOf(curKey)<0)return;
+    n++;
+    html+='<div class="pot" data-i="'+i+'"><span class="nm">'+p.n+'</span><span class="cat">'+CATN[p.c]+'</span>'
+      +(p.sale?'<span class="onsale">凤栖在售</span>':"")
+      +'<div class="one">'+p.one+'</div>'
+      +'<div class="more"><p>'+p.intro+'</p><p><b>辨识</b>　'+p.point+'</p><p><b>适配茶类</b>　'+p.tea+'（参考）</p><p><b>常见容量</b>　'+p.size+'</p></div>'
+      +'<div class="tgl">点开看详情 ＋</div></div>';
+  });
+  grid.innerHTML=html||'<p style="color:var(--ink2)">没找到这个壶型，换个关键词试试。</p>';
+  countEl.textContent="共 "+n+" 个壶型";
+  Array.prototype.forEach.call(grid.querySelectorAll(".pot"),function(el){
+    el.addEventListener("click",function(){
+      el.classList.toggle("open");
+      el.querySelector(".tgl").textContent=el.classList.contains("open")?"收起 －":"点开看详情 ＋";
+    });
+  });
+}
+document.getElementById("libChips").addEventListener("click",function(e){
+  if(e.target.className.indexOf("chip")<0)return;
+  Array.prototype.forEach.call(this.querySelectorAll(".chip"),function(c){c.classList.remove("on")});
+  e.target.classList.add("on");curCat=e.target.getAttribute("data-cat");render();
+});
+document.getElementById("libSearch").addEventListener("input",function(){curKey=this.value.trim();render()});
+render();
+
+/* 泥料切换 */
+var tabs=document.getElementById("clayTabs"),panes=document.querySelectorAll(".claypane");
+tabs.addEventListener("click",function(e){
+  if(e.target.className.indexOf("tab")<0)return;
+  Array.prototype.forEach.call(tabs.querySelectorAll(".tab"),function(t){t.classList.remove("on")});
+  e.target.classList.add("on");
+  var i=+e.target.getAttribute("data-pane");
+  Array.prototype.forEach.call(panes,function(p,j){p.classList.toggle("on",i===j)});
+});
+
+/* 三题选壶 */
+var ans={};
+var SCORE={
+ solo:{xishi:2,siting:2,dezhong:1},
+ few:{fangu:2,duozhi:2,duoqi:2},
+ group:{rongtian:2,duozhi:1,nangua:1,chuanlu:1},
+ light:{xishi:2,wendan:2,longdan:2,linghua:2,shui:1},
+ heavy:{shipiao:2,hanwa:2,jinglan:1,meizhuang:2,rongtian:1},
+ any:{fangu:1,duoqi:1,dezhong:2,xiaoying:2,kuihua:1},
+ clean:{dezhong:2,jinglan:2,shipiao:1,sengmao:1},
+ round:{xishi:1,longdan:2,duoqi:1,meirenjian:2,xiaoying:1},
+ rustic:{shipiao:2,hanwa:1,chuanlu:2,handuo:1,meizhuang:1}
+};
+var KEYMAP={"石瓢":"shipiao","仿古":"fangu","掇只":"duozhi","掇球":"duoqi","西施":"xishi","文旦":"wendan","德钟":"dezhong","井栏":"jinglan","汉瓦":"hanwa","水平":"shui","龙蛋":"longdan","容天":"rongtian","美人肩":"meirenjian","笑樱":"xiaoying","思亭":"siting","传炉":"chuanlu","汉铎":"handuo","僧帽":"sengmao","梅桩":"meizhuang","南瓜":"nangua","菱花":"linghua","葵花":"kuihua"};
+var WHY={shipiao:"骨力足、容量适中，泡重发酵的茶稳得住。",fangu:"经典不出错，什么茶都能应对。",duozhi:"层次感强，适合慢慢喝、慢慢看。",duoqi:"线条纯粹，老茶客的稳妥之选。",xishi:"小巧秀气，配清香型茶正好。",wendan:"古拙温润，适合细品清香。",dezhong:"端庄利落，一把走天下。",jinglan:"文人气足，敞口散热快，老茶合适。",hanwa:"筒身聚香，老白茶、普洱都压得住。",shui:"出汤快断水利落，功夫茶就该用它。",longdan:"圆润讨喜，新手友好。",rongtian:"肚大叶展，朋友多时泡大壶茶最合适。",meirenjian:"线条柔和，红茶和清香乌龙都衬。",xiaoying:"饱满有张力，日常百搭。",siting:"清秀细长，独饮细品最合适。",chuanlu:"方器经典，厚重压阵。",handuo:"刚劲有古意，适合重口味茶。",sengmao:"造型辨识度高，喝茶之外还有看头。",meizhuang:"老辣有味，老茶配老桩。",nangua:"寓意好、容量足，热闹场合合适。",linghua:"秀气规整，清香型茶的好搭档。",kuihua:"舒展大气，百搭不挑茶。"};
+document.getElementById("quiz").addEventListener("click",function(e){
+  if(e.target.className.indexOf("opt")<0)return;
+  var q=e.target.parentElement.parentElement;
+  Array.prototype.forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("on")});
+  e.target.classList.add("on");
+  ans[q.getAttribute("data-q")]=e.target.getAttribute("data-v");
+  if(Object.keys(ans).length<3)return;
+  var score={},best="",bv=-1;
+  Object.keys(ans).forEach(function(k){
+    var m=SCORE[ans[k]]||{};
+    Object.keys(m).forEach(function(key){score[key]=(score[key]||0)+m[key]});
+  });
+  Object.keys(score).forEach(function(key){if(score[key]>bv){bv=score[key];best=key}});
+  var name="";Object.keys(KEYMAP).forEach(function(nm){if(KEYMAP[nm]===best)name=nm});
+  if(!name)name="仿古";
+  var res=document.getElementById("quizRes");
+  res.style.display="block";
+  res.innerHTML="按你的喝法，先看这一把：<b>"+name+"壶</b>　"+(WHY[best]||"")
+    +'<button class="go" id="quizGo">去壶型库里看它 →</button>';
+  document.getElementById("quizGo").addEventListener("click",function(){
+    curCat="all";curKey="";
+    document.getElementById("libSearch").value="";
+    Array.prototype.forEach.call(document.querySelectorAll("#libChips .chip"),function(c,j){c.classList.toggle("on",j===0)});
+    render();
+    POTS.forEach(function(p,i){
+      if(p.n===name){
+        var el=grid.querySelector('[data-i="'+i+'"]');
+        if(el){el.classList.add("open");el.querySelector(".tgl").textContent="收起 －";
+          el.scrollIntoView({behavior:"smooth",block:"center"});
+          el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},2200);}
+      }
+    });
+  });
+});
+
+/* 导航高亮 + 回到顶部 */
+var navLinks=document.querySelectorAll("nav a");
+var secs=["news","about","pots","clay","faq","shop"];
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(en.isIntersecting){
+      navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id)});
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+var toTop=document.getElementById("toTop");
+window.addEventListener("scroll",function(){toTop.style.display=window.scrollY>600?"flex":"none"});
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+</script>
+
 </body>
 </html>
