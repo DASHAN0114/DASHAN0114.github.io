@@ -546,7 +546,7 @@ toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smoot
 
 <style>
 html{scroll-behavior:smooth}
-section{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+section{transition:opacity .7s ease,transform .7s ease}
 section.in{opacity:1;transform:none}
 #pots .card,#pots article,#pots li{transition:transform .35s ease,box-shadow .35s ease}
 #pots .card:hover,#pots article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(38,45,44,.16)}
