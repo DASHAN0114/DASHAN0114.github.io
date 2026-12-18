@@ -702,5 +702,10 @@ document.querySelectorAll('#shop p, #shop li, #shop div').forEach(el=>{
 #shop .cols>div:first-child p{border-bottom:1px solid #ddd8c8;padding:16px 0;margin:0}
 #shop .cols>div:last-child{padding:0!important;text-align:center}
 @media(max-width:760px){#shop .cols{grid-template-columns:1fr!important}}
+</style><style>
+#shop .cols{align-items:stretch!important}
+#shop .cols>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+#shop .cols>div:first-child p{display:flex;align-items:flex-end;gap:6px;flex:1}
+.shop-ic{align-self:flex-end;margin-bottom:2px}
 </style></body>
 </html>
