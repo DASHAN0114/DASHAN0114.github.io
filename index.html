@@ -672,5 +672,16 @@ a{color:var(--zhu)}
 #shop .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
 #shop h2{grid-column:1/-1}
 @media(max-width:760px){#shop .wrap{grid-template-columns:1fr}}
-</style></body>
+</style><style>
+#shop .wrap{display:block!important}
+.shop-ic{display:inline-flex;width:26px;height:26px;border-radius:7px;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;margin-right:8px;vertical-align:-6px}
+</style>
+<script>
+document.querySelectorAll('#shop p, #shop li, #shop div').forEach(el=>{
+ const t=el.textContent.trim();
+ const map=[['淘宝','#ff5000','淘'],['抖音','#161823','抖'],['微信','#07c160','微'],['小红书','#ff2442','红']];
+ for(const [name,color,ch] of map){
+  if(t.startsWith(name)&&!el.querySelector('.shop-ic')&&el.children.length<3){
+   el.innerHTML='<span class="shop-ic" style="background:'+color+'">'+ch+'</span>'+el.innerHTML;break}}});
+</script></body>
 </html>
