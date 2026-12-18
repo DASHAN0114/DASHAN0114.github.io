@@ -577,5 +577,9 @@ document.querySelectorAll('#pots img').forEach(img=>{img.style.cursor='zoom-in';
   o.innerHTML='<img src="'+img.src+'" style="max-width:92vw;max-height:92vh;border-radius:8px">';
   o.onclick=()=>o.remove();document.body.appendChild(o)}});
 </script>
-<style>.hero img.logo{position:fixed;top:12px;left:16px;width:44px;height:44px;object-fit:cover;border-radius:8px;z-index:100;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.15)}</style></body>
+<style>.hero img.logo{position:fixed;top:12px;left:16px;width:44px;height:44px;object-fit:cover;border-radius:8px;z-index:100;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.15)}</style><style>
+nav{position:fixed!important;left:14px;top:50%;transform:translateY(-50%);display:flex!important;flex-direction:column;gap:6px;z-index:98;background:rgba(248,247,238,.92);border:1px solid #dbdbd3;border-radius:12px;padding:10px 8px;backdrop-filter:blur(6px)}
+nav a{display:block;padding:8px 12px;border-radius:8px;white-space:nowrap}
+@media(max-width:760px){nav{left:8px;padding:6px 4px}nav a{padding:6px 8px;font-size:14px}}
+</style></body>
 </html>
