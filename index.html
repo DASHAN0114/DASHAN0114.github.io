@@ -647,5 +647,26 @@ nav a.active svg{stroke:#fff}
   document.body.appendChild(m)}
 })();
 </script>
+
+<style>
+:root{--ink:#262d2c;--paper:#f8f7ee;--zhu:#9f3026;--line:#ddd8c8}
+body{background:var(--paper);color:var(--ink);line-height:1.85;letter-spacing:.02em}
+h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(44px,7vw,76px);letter-spacing:.14em;font-weight:600}
+h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(28px,4vw,40px);letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+h2 .en{font-size:13px;letter-spacing:.35em;color:#8a8574;margin-left:14px}
+section{padding:72px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.lead{font-size:17px;color:#555a55;max-width:38em}
+.card{background:#fffdf6;border:1px solid var(--line);border-radius:4px;padding:26px;box-shadow:none}
+.card h3{font-family:Georgia,"Songti SC",serif;font-size:22px;letter-spacing:.06em}
+.price{color:var(--zhu);font-weight:700}
+.tab,.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 20px;cursor:pointer;transition:.25s;font-size:15px}
+.tab.on,.chip.on{background:var(--zhu);color:#fff;border-color:var(--zhu)}
+.claypane{font-size:17px;max-width:40em;padding:22px 4px}
+.claypane b{font-family:Georgia,"Songti SC",serif;font-size:24px;color:var(--zhu)}
+a{color:var(--zhu)}
+::selection{background:#e8cfc4}
+@media(max-width:760px){section{padding:44px 0}.wrap{padding:0 18px 0 92px}}
+</style>
 </body>
 </html>
