@@ -697,5 +697,10 @@ document.querySelectorAll('#shop p, #shop li, #shop div').forEach(el=>{
  var cols=document.createElement('div');cols.className='cols';
  cols.appendChild(left);cols.appendChild(qr);wrap.appendChild(cols);
 })();
-</script></body>
+</script><style>
+#shop .cols{display:grid!important;grid-template-columns:1fr 280px!important;gap:56px!important;align-items:start!important}
+#shop .cols>div:first-child p{border-bottom:1px solid #ddd8c8;padding:16px 0;margin:0}
+#shop .cols>div:last-child{padding:0!important;text-align:center}
+@media(max-width:760px){#shop .cols{grid-template-columns:1fr!important}}
+</style></body>
 </html>
