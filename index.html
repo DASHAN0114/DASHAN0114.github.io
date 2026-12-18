@@ -723,5 +723,7 @@ document.querySelectorAll('#shop p, #shop li, #shop div').forEach(el=>{
   var name=k.textContent.trim(); var ic=p.querySelector('.shop-ic');
   if(ic&&icons[name]){ic.innerHTML=icons[name]; if(name==='小红书'){ic.style.width='42px'}}});
 })();
+</script><script>
+document.querySelectorAll('#shop .cols>div:last-child .shop-ic').forEach(e=>e.remove());
 </script></body>
 </html>
