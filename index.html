@@ -683,5 +683,19 @@ document.querySelectorAll('#shop p, #shop li, #shop div').forEach(el=>{
  for(const [name,color,ch] of map){
   if(t.startsWith(name)&&!el.querySelector('.shop-ic')&&el.children.length<3){
    el.innerHTML='<span class="shop-ic" style="background:'+color+'">'+ch+'</span>'+el.innerHTML;break}}});
+</script><style>
+#shop .cols{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:start}
+@media(max-width:760px){#shop .cols{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+ var shop=document.getElementById('shop'); if(!shop||shop.querySelector('.cols'))return;
+ var wrap=shop.querySelector('.wrap'); var qr=shop.querySelector('img[alt*="二维码"]')?.closest('div');
+ if(!wrap||!qr)return;
+ var left=document.createElement('div');
+ wrap.querySelectorAll('p').forEach(p=>left.appendChild(p));
+ var cols=document.createElement('div');cols.className='cols';
+ cols.appendChild(left);cols.appendChild(qr);wrap.appendChild(cols);
+})();
 </script></body>
 </html>
