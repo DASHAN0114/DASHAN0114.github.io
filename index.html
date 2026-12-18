@@ -592,5 +592,11 @@ if(g){let pause=false;g.addEventListener('pointerenter',()=>pause=true);g.addEve
 g.addEventListener('touchstart',()=>pause=true,{passive:true});
 setInterval(()=>{if(pause)return;g.scrollBy({left:296,behavior:'smooth'});
  if(g.scrollLeft+g.clientWidth>=g.scrollWidth-10)setTimeout(()=>g.scrollTo({left:0,behavior:'smooth'}),600)},3500)}
-</script></body>
+</script><style>
+nav{background:rgba(255,255,255,.45)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 8px 32px rgba(38,45,44,.18),inset 0 1px 0 rgba(255,255,255,.8);border-radius:18px!important}
+nav a{display:flex!important;align-items:center;gap:10px;font-size:17px}
+nav a svg{display:block!important;width:30px;height:30px;stroke:#9f3026;fill:none;stroke-width:1.8;flex:0 0 30px}
+nav a.active{background:rgba(159,48,38,.9);color:#fff}
+nav a.active svg{stroke:#fff}
+</style></body>
 </html>
