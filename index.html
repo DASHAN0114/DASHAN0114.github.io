@@ -598,5 +598,54 @@ nav a{display:flex!important;align-items:center;gap:10px;font-size:17px}
 nav a svg{display:block!important;width:30px;height:30px;stroke:#9f3026;fill:none;stroke-width:1.8;flex:0 0 30px}
 nav a.active{background:rgba(159,48,38,.9);color:#fff}
 nav a.active svg{stroke:#fff}
-</style></body>
+</style>
+<style>
+#xx-car{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#262d2c,#3a2e28);color:#f8f7ee;margin:18px 0 8px;min-height:300px}
+#xx-car .slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.2,.86,.24,1);cursor:pointer;pointer-events:none}
+#xx-car .slide.on{opacity:1;transform:none;pointer-events:auto}
+#xx-car .slide img{width:220px;height:220px;object-fit:cover;border-radius:12px;flex:0 0 220px}
+#xx-car .big{font-family:Georgia,"Songti SC",serif;font-size:64px;line-height:1.1;letter-spacing:.08em}
+#xx-car .one{font-size:20px;opacity:.9;margin-top:12px}
+#xx-car .hint{margin-top:18px;color:#e8b4a0;font-size:14px}
+#xx-car .dots{position:absolute;bottom:14px;left:0;right:0;text-align:center}
+#xx-car .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);margin:0 4px;cursor:pointer}
+#xx-car .dots i.on{background:#e8b4a0}
+#xx-modal{position:fixed;inset:0;background:rgba(20,20,18,.9);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+#xx-modal .box{background:#f8f7ee;max-width:760px;width:100%;border-radius:16px;padding:28px;max-height:90vh;overflow:auto}
+#xx-modal img{width:100%;max-height:420px;object-fit:contain;border-radius:10px}
+@media(max-width:760px){#xx-car .slide{flex-direction:column;padding:24px;text-align:center}#xx-car .big{font-size:44px}#xx-car .slide img{width:160px;height:160px;flex-basis:160px}}
+</style>
+<script>
+(function(){
+ if(typeof POTS==='undefined')return;
+ var pots=document.getElementById('pots'); if(!pots)return;
+ var car=document.createElement('div');car.id='xx-car';
+ var featured=POTS.filter(p=>p.img).slice(0,8); if(!featured.length)featured=POTS.slice(0,8);
+ featured.forEach(function(p,i){
+  var d=document.createElement('div');d.className='slide'+(i==0?' on':'');
+  d.innerHTML=(p.img?'<img src="'+p.img+'">':'')+'<div><div class="big">'+p.n+'</div><div class="one">'+(p.one||'')+'</div><div class="hint">点击看图片与讲解 →</div></div>';
+  d.onclick=function(){show(p)};car.appendChild(d)});
+ var dots=document.createElement('div');dots.className='dots';
+ featured.forEach(function(_,i){var dot=document.createElement('i');if(i==0)dot.className='on';
+  dot.onclick=function(e){e.stopPropagation();go(i)};dots.appendChild(dot)});
+ car.appendChild(dots);
+ var tools=pots.querySelector('.lib-tools'); tools?tools.before(car):pots.appendChild(car);
+ var cur=0,timer=setInterval(next,4000);
+ function go(i){cur=i;car.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('on',j==cur));
+  dots.querySelectorAll('i').forEach((s,j)=>s.classList.toggle('on',j==cur))}
+ function next(){go((cur+1)%featured.length)}
+ car.addEventListener('pointerenter',()=>clearInterval(timer));
+ car.addEventListener('pointerleave',()=>{clearInterval(timer);timer=setInterval(next,4000)});
+ function show(p){
+  var m=document.createElement('div');m.id='xx-modal';
+  m.innerHTML='<div class="box"><h3 style="font-size:34px;margin:0 0 6px">'+p.n+'</h3><p style="color:#9f3026">'+(p.one||'')+'</p>'
+   +(p.img?'<img src="'+p.img+'">':'<p>暂无实拍图</p>')
+   +'<p><b>讲解：</b>'+(p.intro||'')+'</p><p><b>辨识要点：</b>'+(p.point||'')+'</p>'
+   +'<p><b>适配茶类：</b>'+(p.tea||'')+'　<b>常见容量：</b>'+(p.size||'')+'</p>'
+   +'<button style="background:#9f3026;color:#fff;border:0;padding:10px 26px;border-radius:999px;cursor:pointer">关闭</button></div>';
+  m.onclick=function(e){if(e.target===m||e.target.tagName==='BUTTON')m.remove()};
+  document.body.appendChild(m)}
+})();
+</script>
+</body>
 </html>
