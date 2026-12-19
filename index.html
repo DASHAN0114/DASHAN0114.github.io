@@ -896,5 +896,11 @@ img{border:1px solid rgba(38,45,44,.06)}
  }catch(err){/* 打磨层失败不影响正文 */}
 })();
 </script>
-</body>
+<style>
+#craft img{max-width:100%;height:auto;cursor:default}
+#craft .craft-track,#craft [class*=detail]{overflow-x:auto;max-width:100%}
+</style>
+<script>
+document.querySelectorAll('#craft img').forEach(function(im){im.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();},true)});
+</script></body>
 </html>
