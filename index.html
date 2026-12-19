@@ -902,5 +902,15 @@ img{border:1px solid rgba(38,45,44,.06)}
 </style>
 <script>
 document.querySelectorAll('#craft img').forEach(function(im){im.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();},true)});
-</script></body>
+</script><style>
+/* craft 限宽修复 2026-12-19：入口网格 minmax(0,..) 防图片固有宽度撑爆列，!important 压过后注入层 */
+#craft .wrap{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+#craft .craft-entries{display:grid!important;grid-template-columns:repeat(3,minmax(0,340px))!important;gap:20px!important;justify-content:center!important;max-width:1100px!important;margin:24px auto!important}
+#craft .craft-entry{min-width:0!important;max-width:340px!important;width:100%!important;box-sizing:border-box!important}
+#craft img{max-width:340px!important;width:100%!important;height:auto!important;display:block!important;margin-left:auto!important;margin-right:auto!important;cursor:default!important}
+#craft .craft-detail{max-width:1100px!important;margin:0 auto!important;overflow:hidden!important}
+#craft .craft-track{display:flex!important;gap:20px!important;overflow-x:auto!important;max-width:1100px!important;margin:0 auto!important;padding:10px 4px!important;box-sizing:border-box!important}
+#craft .craft-track img{flex:0 0 320px!important;width:320px!important;max-width:320px!important}
+@media(max-width:760px){#craft .craft-entries{grid-template-columns:minmax(0,340px)!important}}
+</style></body>
 </html>
