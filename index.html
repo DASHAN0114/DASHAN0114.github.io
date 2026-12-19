@@ -912,5 +912,11 @@ document.querySelectorAll('#craft img').forEach(function(im){im.addEventListener
 #craft .craft-track{display:flex!important;gap:20px!important;overflow-x:auto!important;max-width:1100px!important;margin:0 auto!important;padding:10px 4px!important;box-sizing:border-box!important}
 #craft .craft-track img{flex:0 0 320px!important;width:320px!important;max-width:320px!important}
 @media(max-width:760px){#craft .craft-entries{grid-template-columns:minmax(0,340px)!important}}
+</style><style>
+/* craft entries alignment fix 2026-12-19 */
+#craft .craft-entries{align-items:start!important;align-content:start!important}
+#craft .craft-entry{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;align-self:start!important;height:auto!important;min-height:0!important;vertical-align:top!important}
+#craft .craft-entry img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:640/807!important;object-fit:cover!important;object-position:top!important;margin:0!important;flex:0 0 auto!important}
+#craft .craft-entry span{display:block!important;margin:0!important;flex:0 0 auto!important;text-align:center!important}
 </style></body>
 </html>
