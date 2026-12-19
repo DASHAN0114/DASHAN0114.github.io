@@ -918,5 +918,18 @@ document.querySelectorAll('#craft img').forEach(function(im){im.addEventListener
 #craft .craft-entry{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;align-self:start!important;height:auto!important;min-height:0!important;vertical-align:top!important}
 #craft .craft-entry img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:640/807!important;object-fit:cover!important;object-position:top!important;margin:0!important;flex:0 0 auto!important}
 #craft .craft-entry span{display:block!important;margin:0!important;flex:0 0 auto!important;text-align:center!important}
-</style></body>
+</style><style>
+/* craft 点击拉长修复 2026-12-19：涟漪span不参与布局，入口卡限高，详情独立于网格下方 */
+#craft .craft-entries{grid-auto-rows:auto!important;align-items:start!important}
+#craft .craft-entry{height:fit-content!important;max-height:540px!important;overflow:hidden!important;position:relative!important}
+#craft .craft-entry .polish-ripple{display:none!important}
+#craft .craft-entry.active{border-color:#9f3026!important}
+#craft .craft-detail{clear:both!important}
+#craft .craft-detail[hidden]{display:none!important}
+</style>
+<script>
+document.querySelectorAll('#craft .craft-entry').forEach(function(b){
+ new MutationObserver(function(){b.querySelectorAll('.polish-ripple').forEach(function(s){s.remove()})}).observe(b,{childList:true});
+});
+</script></body>
 </html>
