@@ -804,5 +804,97 @@ document.querySelectorAll('#shop .cols>div:last-child .shop-ic').forEach(e=>e.re
   slides[1].appendChild(a);}
 })();
 </script>
+<!-- mobile-ui-polish 转译层 2026-12-19：弹簧物理/按压状态/微交互/双层阴影/同心圆角 -->
+<style id="ui-polish">
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.25,.36,1);--zhu:#9f3026}
+@media (prefers-reduced-motion:no-preference){
+ /* 1 按压状态：按下缩 .96，松开弹簧回弹（Compose ScaleButtonStyle） */
+ button,.tab,.chip,.opt,.craft-entry,.hero-btn,#quizGo,#xx-top,nav a,.dots i{
+   transition:transform .45s var(--spring),background-color .25s,color .25s,border-color .25s,box-shadow .35s var(--spring-soft);
+   -webkit-tap-highlight-color:transparent}
+ button:active,.tab:active,.chip:active,.opt:active,.craft-entry:active,.hero-btn:active,#quizGo:active{transform:scale(.96);transition-duration:.08s}
+ nav a:active{transform:scale(.94);transition-duration:.08s}
+ .hero-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 30px rgba(159,48,38,.35)}
+ /* 2 卡片悬停浮起 + 双层阴影 ambient/spot */
+ .card,.news-item{transition:transform .5s var(--spring-soft),box-shadow .5s var(--spring-soft)}
+ .card:hover{transform:translateY(-6px);box-shadow:0 2px 6px rgba(38,45,44,.06),0 18px 40px rgba(38,45,44,.16)}
+ .card img,.lib-grid img{transition:transform .6s var(--spring-soft)}
+ .card:hover img{transform:scale(1.05)}
+ .craft-entry:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(38,45,44,.06),0 16px 34px rgba(38,45,44,.15)}
+ .craft-entry.active{box-shadow:0 0 0 1px var(--zhu),0 14px 30px rgba(159,48,38,.18)}
+ .craft-track img{transition:transform .5s var(--spring-soft),box-shadow .5s}
+ .craft-track img:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 16px 34px rgba(38,45,44,.18)}
+ /* 3 导航滑动指示药丸（matchedGeometry 转译） */
+ nav{position:fixed}
+ nav a{position:relative;z-index:1}
+ nav a.active{background:transparent!important}
+ #nav-pill{position:absolute;background:rgba(159,48,38,.92);border-radius:12px;z-index:0;pointer-events:none;
+   transition:top .55s var(--spring),left .55s var(--spring),width .55s var(--spring),height .55s var(--spring),opacity .3s;opacity:0}
+ /* 4 内容切换 AnimatedContent：泥料/制壶详情淡入上滑（不藏正文，仅切换瞬间） */
+ .claypane{animation:polish-in .45s var(--spring-soft)}
+ .craft-detail.polish-show{animation:polish-in .5s var(--spring-soft)}
+ @keyframes polish-in{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+ /* 5 弹窗 scaleIn 弹簧 */
+ #xx-modal .box{animation:polish-pop .5s var(--spring)}
+ @keyframes polish-pop{from{opacity:.5;transform:scale(.88) translateY(16px)}to{opacity:1;transform:none}}
+ /* 6 选项选中 pop + 轮播点放大 */
+ .opt{cursor:pointer}
+ .opt.on,.opt.sel,.tab.on,.chip.on{animation:polish-pop .45s var(--spring)}
+ #xx-car .dots i{transition:transform .45s var(--spring),background-color .3s}
+ #xx-car .dots i.on{transform:scale(1.7)}
+ /* 7 回顶部弹簧出现 */
+ #xx-top{transition:opacity .3s,transform .55s var(--spring)}
+ #xx-top:not(.show){transform:translateY(18px) scale(.8)}
+ /* 8 涟漪 */
+ .polish-ripple-host{position:relative;overflow:hidden}
+ .polish-ripple{position:absolute;border-radius:50%;background:rgba(159,48,38,.22);pointer-events:none;
+   transform:translate(-50%,-50%) scale(0);animation:polish-rip .65s ease-out forwards}
+ @keyframes polish-rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+}
+/* 滚动进度（朱砂细线） */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#9f3026,#c96a4a);
+ transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
+/* 排版打磨：小字字距、价格等宽数字、焦点环 */
+.date,.en,.seal{letter-spacing:.32em}
+.price{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid rgba(159,48,38,.65);outline-offset:3px;border-radius:6px}
+img{border:1px solid rgba(38,45,44,.06)}
+</style>
+<script id="ui-polish-js">
+(function(){
+ try{
+  var bar=document.createElement('div');bar.id='scroll-progress';document.body.appendChild(bar);
+  var tick=false;
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';tick=false}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
+  /* 导航药丸 */
+  var nav=document.querySelector('nav');
+  if(nav){var pill=document.createElement('div');pill.id='nav-pill';nav.appendChild(pill);
+    function move(){var a=nav.querySelector('a.active');if(!a){pill.style.opacity=0;return}
+      pill.style.opacity=1;pill.style.top=a.offsetTop+'px';pill.style.left=a.offsetLeft+'px';
+      pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px'}
+    new MutationObserver(move).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+    addEventListener('resize',move);setTimeout(move,300);setTimeout(move,1200);}
+  /* 涟漪 + 触感（navigator.vibrate 转译 haptics） */
+  document.addEventListener('pointerdown',function(e){
+    var host=e.target.closest('.card,.craft-entry,.tab,.chip,.opt,.hero-btn,button');
+    if(!host)return;
+    if(navigator.vibrate&&e.pointerType==='touch')navigator.vibrate(8);
+    host.classList.add('polish-ripple-host');
+    var r=host.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+    var s=document.createElement('span');s.className='polish-ripple';
+    s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+    host.appendChild(s);setTimeout(function(){s.remove()},700);
+  },{passive:true});
+  /* 制壶详情切换动画 */
+  document.querySelectorAll('.craft-detail').forEach(function(el){
+    new MutationObserver(function(){if(el.offsetParent!==null||getComputedStyle(el).display!=='none'){
+      el.classList.remove('polish-show');void el.offsetWidth;el.classList.add('polish-show')}})
+      .observe(el,{attributes:true,attributeFilter:['style','class']});
+  });
+ }catch(err){/* 打磨层失败不影响正文 */}
+})();
+</script>
 </body>
 </html>
