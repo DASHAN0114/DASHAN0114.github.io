@@ -879,5 +879,79 @@ img{border:1px solid rgba(38,45,44,.06)}
 <style>
 #craft div[style*="overflow-x"]{flex-wrap:wrap!important;overflow:visible!important;justify-content:center}
 #craft div[style*="overflow-x"] img{width:180px!important;flex:0 0 180px!important}
-</style></body>
+</style><!-- 手机自适应层 2026-12-23：≤760px 全宽内容+底部导航，桌面端不变 -->
+<style>
+@media (max-width:760px){
+  html,body{overflow-x:hidden;max-width:100%}
+  body{font-size:16px;line-height:1.75;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  img{max-width:100%}
+  .wrap{width:100%;max-width:100%;padding:0 16px!important}
+  section{padding:36px 0}
+  h2{font-size:26px;letter-spacing:.08em}
+  h2 .en{display:block;margin:4px 0 0}
+  .lead{font-size:15px}
+  /* 底部横排导航：图标在上文字在下，6项均分 */
+  nav{left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;
+    flex-direction:row!important;justify-content:space-around;width:100%;border-radius:0!important;
+    padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;gap:0!important;z-index:120}
+  nav a{flex:1 1 0;flex-direction:column!important;align-items:center;justify-content:center;gap:2px!important;
+    min-height:52px;padding:4px 0!important;margin:0!important;font-size:11px!important;letter-spacing:.05em;text-align:center}
+  nav a svg{width:20px!important;height:20px!important;flex:0 0 20px!important}
+  header{padding:14px 0}
+  header .wrap{justify-content:center}
+  .brand{font-size:22px}
+  .hero{padding:40px 0 32px}
+  .hero h1{font-size:36px}
+  .hero p.sub{font-size:17px}
+  .hero img.logo{width:36px;height:36px;top:10px;left:12px}
+  /* 首屏石瓢/龙蛋轮播：单列 */
+  .hero-slide>.wrap{display:grid;grid-template-columns:1fr!important;gap:20px!important;padding:0 16px!important}
+  .hero-slide h1{font-size:34px!important}
+  .hero-slide img{height:auto!important}
+  .hero-slide a{min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;margin:6px 8px 0 0!important}
+  .hero-btn{right:16px;bottom:16px;min-height:44px;display:inline-flex;align-items:center;padding:10px 24px;font-size:16px}
+  /* 卡片单列 */
+  .cards{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .news-item h3{font-size:18px;line-height:1.5}
+  .news-item p{font-size:15px}
+  /* 壶型库：横滑保留，卡片82vw */
+  .lib-grid{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .lib-grid>*{flex:0 0 82vw!important;max-width:330px}
+  .potimg{height:200px}
+  #xx-car{min-height:500px}
+  #xx-car .slide{flex-direction:column;padding:22px 16px 40px;gap:14px;text-align:center;justify-content:center}
+  #xx-car .slide img{width:150px;height:150px;flex-basis:150px}
+  #xx-car .big{font-size:38px}
+  #xx-car .one{font-size:16px}
+  #xx-car .dots i{position:relative}
+  #xx-car .dots i::after{content:"";position:absolute;inset:-14px}
+  /* 搜索/筛选/泥料/问答：可点区≥44，输入16px防iOS放大 */
+  .lib-search,#xx-search{font-size:16px;min-height:48px;width:100%;max-width:100%}
+  .chip,.tab,.quiz .opt{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center}
+  .claypane{font-size:16px;padding:16px 0}
+  details.faq summary{min-height:44px;display:flex;align-items:center;padding:10px 0}
+  .quiz{padding:18px 16px}
+  /* 制壶：入口单列全宽，步骤小图3列平铺不横滚不放大 */
+  #craft>div{padding:0 16px!important}
+  .c2-entry{width:100%!important;max-width:340px;flex:1 1 100%!important}
+  .c2-entry img{width:100%!important;height:auto!important}
+  #craft .c2-detail img{width:calc(33.333% - 8px)!important;max-width:none!important;height:auto!important;flex:0 0 calc(33.333% - 8px)!important}
+  /* 店铺单列 */
+  #shop .cols{grid-template-columns:1fr!important;gap:20px!important}
+  #shop .cols>div:first-child p{min-height:52px;flex:none}
+  #shop img[alt*="二维码"]{width:200px;max-width:70vw;height:auto}
+  /* 弹窗手机全屏 */
+  #xx-modal{padding:0}
+  #xx-modal .box{width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:22px 16px 36px}
+  #xx-modal img{max-height:44vh}
+  #xx-modal button{min-height:44px;padding:10px 28px}
+  #xx-top,#toTop{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:14px;width:44px;height:44px}
+  footer{padding-bottom:28px}
+  nav a{line-height:1.25}
+  #shop .k{white-space:nowrap;flex:0 0 auto}
+  #shop a{word-break:break-all}
+}
+</style>
+</body>
 </html>
